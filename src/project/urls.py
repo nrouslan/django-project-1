@@ -1,8 +1,4 @@
-"""
-URL configuration for "blog_project" project.
-
-The `urlpatterns` list routes URLs to views.
-"""
+"""Django project's endpoints."""
 
 from django.contrib import admin
 from django.urls import path

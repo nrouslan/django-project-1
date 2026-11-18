@@ -1,2 +1,0 @@
-[tool.ruff.lint]
-extend-per-file-ignores = { "**/admin.py" = ["RUF012"] }

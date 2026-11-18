@@ -1,4 +1,4 @@
-"""Django settings for "blog_project" project."""
+"""Django project's settings."""
 
 from pathlib import Path
 
@@ -50,9 +50,6 @@ TEMPLATES = [
     },
 ]
 
-# WSGI
-WSGI_APPLICATION = "blog_project.wsgi.application"
-
 # Database
 DATABASES = {
     "default": {
@@ -84,13 +81,3 @@ USE_I18N = True
 # Timezone
 USE_TZ = True
 TIME_ZONE = "UTC"
-
-# Static Files
-STATIC_URL = "static/"
-
-# Email
-MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
-    },
-}
