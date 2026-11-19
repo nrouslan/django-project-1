@@ -21,3 +21,15 @@ python manage.py runserver
 ```Shell
 python manage.py makemigrations
 ```
+
+Применение миграций:
+
+```Shell
+python manage.py migrate
+```
+
+Создание учётной записи веб-администратора:
+
+```Shell
+python manage.py createsuperuser
+```

@@ -5,7 +5,7 @@ import sys
 def main():
     from django.core.management import execute_from_command_line
 
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "project.settings")
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "my_project.settings")
     execute_from_command_line(sys.argv)
 
 
