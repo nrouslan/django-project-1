@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html>
+  <head>
+    <title>{% block title %}{% endblock %}</title>
+    {% comment %}
+    <link href="{% static 'css/my_app.css' %}" rel="stylesheet" />
+    {% endcomment %}
+  </head>
+  <body>
+    <div id="content">{% block content %} {% endblock %}</div>
+    <div id="sidebar">
+      <h2>My Blog App</h2>
+      <p>This is my blog app.</p>
+    </div>
+  </body>
+</html>

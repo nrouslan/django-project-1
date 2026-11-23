@@ -2,10 +2,18 @@ from django.conf import settings
 from django.db import models
 
 
+class PublishedPostsManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(status=Post.Status.PUBLISHED)
+
+
 class Post(models.Model):
     class Status(models.TextChoices):
         DRAFT = "DF", "Draft"
         PUBLISHED = "PB", "Published"
+
+    objects = models.Manager()
+    published = PublishedPostsManager()
 
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,

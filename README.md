@@ -33,3 +33,9 @@ python manage.py migrate
 ```Shell
 python manage.py createsuperuser
 ```
+
+Открытие Django Shell:
+
+```Shell
+python manage.py shell
+```
