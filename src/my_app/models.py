@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.urls import reverse
 
 
 class PublishedPostsManager(models.Manager):
@@ -37,6 +38,9 @@ class Post(models.Model):
     class Meta:
         ordering = ["-published_at"]
         indexes = [models.Index(fields=["status", "-published_at"])]
+
+    def get_absolute_url(self):
+        return reverse("my_app:post_detail", args=[self.id])
 
     def __str__(self) -> str:
         return self.title
