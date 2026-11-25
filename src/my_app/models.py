@@ -23,7 +23,7 @@ class Post(models.Model):
     )
 
     title = models.CharField(max_length=200)
-    slug = models.SlugField(max_length=200, unique=True)
+    slug = models.SlugField(max_length=200, unique_for_date="publish")
     body = models.TextField()
     status = models.CharField(
         max_length=10,
