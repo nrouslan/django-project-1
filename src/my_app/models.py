@@ -23,7 +23,7 @@ class Post(models.Model):
     )
 
     title = models.CharField(max_length=200)
-    slug = models.SlugField(max_length=200, unique_for_date="publish")
+    slug = models.SlugField(max_length=200, unique_for_date="published_at")
     body = models.TextField()
     status = models.CharField(
         max_length=10,
@@ -40,7 +40,15 @@ class Post(models.Model):
         indexes = [models.Index(fields=["status", "-published_at"])]
 
     def get_absolute_url(self):
-        return reverse("my_app:post_detail", args=[self.id])
+        return reverse(
+            "my_app:post_detail",
+            args=[
+                self.published_at.year,
+                self.published_at.month,
+                self.published_at.day,
+                self.slug,
+            ],
+        )
 
     def __str__(self) -> str:
         return self.title
