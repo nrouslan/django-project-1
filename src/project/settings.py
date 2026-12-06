@@ -7,7 +7,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = "django-insecure-vytpqad=t2)0nz$a$62y_+u6n5ftus21dsmovfm&%*(*)e!-eu"
 
+LANGUAGE_CODE = "ru-ru"
+TIME_ZONE = "Europe/Moscow"
+
 DEBUG = True
+USE_TZ = True
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -16,7 +20,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "my_app.apps.MyAppConfig",
+    "articles.apps.MyAppConfig",
 ]
 
 MIDDLEWARE = [
@@ -29,7 +33,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = "my_project.urls"
+ROOT_URLCONF = "project.urls"
 
 TEMPLATES = [
     {

@@ -1,9 +1,9 @@
 from django.contrib import admin
 
-from .models import Post
+from .models import Article
 
 
-@admin.register(Post)
+@admin.register(Article)
 class PostAdmin(admin.ModelAdmin):
     list_display = ["title", "slug", "author", "status", "published_at"]
     list_filter = ["status", "author", "published_at", "created_at"]

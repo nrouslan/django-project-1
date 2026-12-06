@@ -1,0 +1,9 @@
+{% extends "components/app-base.html" %}
+
+{% block title %}
+	{{ article.title }} | Мой Блог
+{% endblock %}
+
+{% block content %}
+	{% include "components/article.html" with article=article only %}
+{% endblock %}

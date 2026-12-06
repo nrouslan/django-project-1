@@ -3,23 +3,24 @@ from django.db import models
 from django.urls import reverse
 
 
-class PublishedPostsManager(models.Manager):
+class ArticleStatus(models.TextChoices):
+    DRAFT = "DF", "Draft"
+    PUBLISHED = "PB", "Published"
+
+
+class PublishedArticlesManager(models.Manager):
     def get_queryset(self):
-        return super().get_queryset().filter(status=Post.Status.PUBLISHED)
+        return super().get_queryset().filter(status=ArticleStatus.PUBLISHED)
 
 
-class Post(models.Model):
-    class Status(models.TextChoices):
-        DRAFT = "DF", "Draft"
-        PUBLISHED = "PB", "Published"
-
+class Article(models.Model):
     objects = models.Manager()
-    published = PublishedPostsManager()
+    published = PublishedArticlesManager()
 
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
-        related_name="my_app_posts",
+        related_name="articles_articles",
     )
 
     title = models.CharField(max_length=200)
@@ -27,21 +28,17 @@ class Post(models.Model):
     body = models.TextField()
     status = models.CharField(
         max_length=10,
-        choices=Status.choices,
-        default=Status.DRAFT,
+        choices=ArticleStatus.choices,
+        default=ArticleStatus.DRAFT,
     )
 
     created_at = models.DateTimeField(auto_now_add=True)
     published_at = models.DateTimeField(null=True, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
 
-    class Meta:
-        ordering = ["-published_at"]
-        indexes = [models.Index(fields=["status", "-published_at"])]
-
     def get_absolute_url(self):
         return reverse(
-            "my_app:post_detail",
+            "articles:article_details",
             args=[
                 self.published_at.year,
                 self.published_at.month,
@@ -49,6 +46,10 @@ class Post(models.Model):
                 self.slug,
             ],
         )
+
+    class Meta:
+        ordering = ["-published_at"]
+        indexes = [models.Index(fields=["status", "-published_at"])]
 
     def __str__(self) -> str:
         return self.title

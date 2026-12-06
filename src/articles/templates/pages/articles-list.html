@@ -1,0 +1,12 @@
+{% extends "components/app-base.html" %} 
+
+{% block title %}
+	Список постов | Мой Блог
+{% endblock %} 
+
+{% block content %}
+	<h1 class="page-title">Список постов</h3>
+	{% for article in articles %}
+		{% include "components/article-card.html" with article=article only %}
+	{% endfor %} 
+{% endblock %}

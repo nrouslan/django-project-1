@@ -1,0 +1,16 @@
+<div id="article">
+	<div class="article__info">
+		<h2 class="article__title">
+			{{ article.title }}
+		</h2>
+		<p class="article__author">
+			Автор: {{ article.author }}
+		</p>
+		<p class="article__published_at">
+			Дата публикации: {{ article.published_at }}
+		</p>
+	</div>
+	<p class="article__body">
+		{{ article.body | linebreaks }}
+	</p>
+</div>

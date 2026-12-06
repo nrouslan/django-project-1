@@ -1,0 +1,22 @@
+{% load static %}
+<!doctype html>
+<html>
+  <head>
+    <title>
+      {% block title %} 
+      {% endblock %}
+    </title>
+  </head>
+  <body>
+    <div id="app__header">
+      <h2 class="app__title">Мой Блог</h2>
+      <p class="app__description">
+        <i>Это мой блог с постами</i>
+      </p>
+    </div>
+    <div id="app__content">
+      {% block content %} 
+      {% endblock %}
+    </div>
+  </body>
+</html>

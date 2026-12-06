@@ -1,3 +1,5 @@
+### Управление проектом
+
 Установка Django версии 6:
 
 ```Shell
@@ -13,29 +15,37 @@ django-admin startproject <имя проекта> <путь к папке про
 Запуск проекта:
 
 ```Shell
-python manage.py runserver
+python src/manage.py runserver
 ```
 
 Создание миграций:
 
 ```Shell
-python manage.py makemigrations
+python src/manage.py makemigrations
 ```
 
 Применение миграций:
 
 ```Shell
-python manage.py migrate
+python src/manage.py migrate
 ```
 
 Создание учётной записи веб-администратора:
 
 ```Shell
-python manage.py createsuperuser
+python src/manage.py createsuperuser
 ```
 
 Открытие Django Shell:
 
 ```Shell
-python manage.py shell
+python src/manage.py shell
+```
+
+### Разобрать код
+
+```Python
+<a href="{% url 'articles:article_details' article.id %}">
+    {{ article.title }}
+</a>
 ```
