@@ -1,6 +1,6 @@
 """Django app's views."""
 
-from django.core.paginator import Paginator
+from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.shortcuts import get_object_or_404, render
 
 from .models import Article, ArticleStatus
@@ -12,7 +12,13 @@ def articles_list(request):
     # Постраничная разбивка
     paginator = Paginator(articles_list, 3)
     article_number = request.GET.get("page", 1)
-    articles = paginator.page(article_number)
+
+    try:
+        articles = paginator.page(article_number)
+    except PageNotAnInteger:
+        articles = paginator.page(1)
+    except EmptyPage:
+        articles = paginator.page(paginator.num_pages)
 
     return render(request, "pages/articles-list.html", {"articles": articles})
 
