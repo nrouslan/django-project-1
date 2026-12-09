@@ -6,4 +6,9 @@
 
 {% block content %}
 	{% include "components/article.html" with article=article only %}
+	<p class="article__share-article">
+		<a href="{% url "articles:article_share" article.id %}">
+			Отправить статью по почте
+		</a>
+	</p>
 {% endblock %}

@@ -9,5 +9,5 @@
 	{% for article in articles %}
 		{% include "components/article-card.html" with article=article only %}
 	{% endfor %}
-	{% include "components/pagination.html" with page=articles%}
+	{% include "components/pagination.html" with page=articles %}
 {% endblock %}

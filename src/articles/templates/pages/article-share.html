@@ -1,0 +1,22 @@
+{% extends "components/app-base.html" %}
+
+{% block title %}
+	Отправьте статью по Email | Мой Блог
+{% endblock %}
+
+{% block content %}
+	{% if is_email_sent %}
+        <h1 class="share-form__title">Письмо отправлено!</h1>
+        <p class="share-form__results-body">
+            Информация по статье "{{ article.title }}" отправлена по адресу: 
+            {{ article_email_form.cleaned_data.sender_email }}
+        </p>
+    {% else %}
+        <h1 class="share-form__title">Отправка статьи по почте</h1>
+        <form class="share-form__form" method="POST">
+            {{ article_email_form.as_p }}
+            {% csrf_token %}
+            <input class="share-form__submit" type="submit" value="Отправить письмо">
+        </form>
+    {% endif %}
+{% endblock %}

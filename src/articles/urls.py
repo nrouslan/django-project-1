@@ -13,4 +13,5 @@ urlpatterns = [
         views.article_details,
         name="article_details",
     ),
+    path("<int:article_id>/share", views.article_share, name="article_share"),
 ]

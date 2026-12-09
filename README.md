@@ -49,3 +49,26 @@ python src/manage.py shell
     {{ article.title }}
 </a>
 ```
+
+### Архив
+
+Использование классов представлений:
+
+```Python
+from django.views.generic import ListView
+
+class ArticlesListView(ListView):
+    """Альтернативное представление списка постов"""
+
+    queryset = Article.published.all()
+    context_object_name = "articles"
+
+    template_name = "pages/articles-list.html"
+    paginate_by = 3
+
+urlpatterns = [
+    path("", views.ArticlesListView.as_view(), name="articles_list"),
+]
+
+% include "components/pagination.html" with page=page_obj%
+```

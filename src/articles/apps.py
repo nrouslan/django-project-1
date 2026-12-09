@@ -1,7 +1,7 @@
 from django.apps import AppConfig
 
 
-class MyAppConfig(AppConfig):
+class ArticlesConfig(AppConfig):
     name = "articles"
     label = "articles"
-    verbose_name = "Мой Блог"
+    verbose_name = "Статьи"
