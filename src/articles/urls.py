@@ -2,16 +2,16 @@
 
 from django.urls import path
 
-from . import views
+from .views import article_details, article_share, articles_list
 
 app_name = "articles"
 
 urlpatterns = [
-    path("", views.articles_list, name="articles_list"),
+    path("", articles_list, name="articles_list"),
     path(
         "<int:year>/<int:month>/<int:day>/<slug:slug>",
-        views.article_details,
+        article_details,
         name="article_details",
     ),
-    path("<int:article_id>/share", views.article_share, name="article_share"),
+    path("<int:article_id>/share", article_share, name="article_share"),
 ]
