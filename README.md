@@ -72,3 +72,25 @@ urlpatterns = [
 
 % include "components/pagination.html" with page=page_obj%
 ```
+
+### Отправка сообщения на почту
+
+```Python
+import os
+
+from django.core.mail import send_mail
+from dotenv import load_dotenv
+
+load_dotenv()
+
+print(os.environ["GMAIL_HOST_USER"])
+print(os.environ["GMAIL_HOST_PASSWORD"])
+
+send_mail(
+    subject="Тестовое письмо",
+    message="Привет! Это сообщение отправлено из Django.",
+    from_email=os.environ["GMAIL_HOST_USER"],
+    recipient_list=[os.environ["GMAIL_HOST_USER"]],
+    fail_silently=False,
+)
+```

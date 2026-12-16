@@ -1,8 +1,14 @@
 """Django project's settings."""
 
+import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Подгрузка переменных по-умолчанию
+load_dotenv(BASE_DIR.parent / ".env")
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = "django-insecure-vytpqad=t2)0nz$a$62y_+u6n5ftus21dsmovfm&%*(*)e!-eu"
@@ -58,3 +64,22 @@ DATABASES = {
 }
 
 STATIC_URL = "static/"
+
+MAILERS = {
+    # "default": {
+    #     "BACKEND": "django.core.mail.backends.console.EmailBackend",
+    # },
+    "default": {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": "smtp.gmail.com",
+            "port": 587,
+            "use_tls": True,
+            "username": os.environ["GMAIL_HOST_USER"],
+            "password": os.environ["GMAIL_HOST_PASSWORD"],
+            "timeout": 10,
+        },
+    },
+}
+
+DEFAULT_FROM_EMAIL = os.environ["GMAIL_HOST_USER"]
