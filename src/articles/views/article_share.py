@@ -32,6 +32,7 @@ def article_share(request: HttpRequest, article_id: int) -> HttpResponse:
                 ),
                 email_form_data["sender_email"],
                 [email_form_data["recipient_email"]],
+                fail_silently=False
             )
 
             is_email_sent = True
