@@ -2,9 +2,9 @@ from django.core.mail import send_mail
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, render
 
-from ..models import Article, ArticleStatus
-from .forms.article_share_form import ArticleShareForm
-from .helpers.get_email_data import get_email_data
+from ...forms import ArticleShareForm
+from ...models import Article, ArticleStatus
+from ..helpers.get_email_data import get_email_data
 
 
 def article_share(request: HttpRequest, article_id: int) -> HttpResponse:
@@ -32,7 +32,7 @@ def article_share(request: HttpRequest, article_id: int) -> HttpResponse:
                 ),
                 email_form_data["sender_email"],
                 [email_form_data["recipient_email"]],
-                fail_silently=False
+                fail_silently=False,
             )
 
             is_email_sent = True

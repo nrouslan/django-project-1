@@ -1,7 +1,7 @@
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, render
 
-from ..models import Article, ArticleStatus
+from ...models import Article, ArticleStatus
 
 
 def article_details(
